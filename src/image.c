@@ -24,13 +24,13 @@ image_t image_new( int height, int width, int nbchan ) {
   image->height = height;
   image->width = width;
   image->nbchan = nbchan;
-  image->pix = calloc(height,sizeof(pixel_t*));
+  image->pix = calloc(height,sizeof(*(image->pix)));
   if (!image->pix) {
     fprintf(stderr, "ERROR: Failed to allocate memory for pixel array\n");
     return NULL;
   }
   else{
-    image-> pix[0] = calloc((height*width), sizeof(pixel_t));
+    image-> pix[0] = calloc((height*width), sizeof(**(image->pix)));
     if (!image-> pix[0]) {
       fprintf(stderr, "ERROR: Failed to allocate memory for rows in pixel array\n");
       return NULL;

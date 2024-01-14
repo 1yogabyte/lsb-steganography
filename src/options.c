@@ -7,7 +7,19 @@
 #include <steg1ano/options.h>
 
 char *option_string( char letter, int argc, char *argv[] ) {
-  // TODO
+  for(int i=1; i<argc; i++) 
+  {
+    if(argv[i][1]==letter) 
+    {
+      if(argv[i][3]!='\0')
+      {
+        return &argv[i][3];
+      } 
+      else{
+        return &argv[i][2];
+      } 
+    }
+  }
   return NULL;
 }
 
@@ -41,7 +53,7 @@ int option_int( char sopt, int argc, char *argv[], int *p_val ) {
   return 0;
 }
 
-int      option_flag( char sopt, int argc, char *argv[] ) {
+int option_flag( char sopt, int argc, char *argv[] ) {
   if ( NULL == option_string( sopt, argc, argv ) ) {
     return 0;
 
