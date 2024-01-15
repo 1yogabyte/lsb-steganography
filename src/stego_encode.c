@@ -9,16 +9,71 @@
 
 #define CANARY 0xefbeadde
 
-
-
-
 int stego_encode_block( byte_t *ptr, size_t size, image_t img, int *p_row, int *p_col, int b ) {
   // TODO
-  return -1;
+  if(!(b==1 || b==2 || b==4 || b==8)) {
+    fprintf(stderr, "ERROR stego_encode_block : b différent de 1, 2, 4 ou 8.\n");
+    return -1;
+  }
+
+  byte_t byteCache;
+  int nb_pix = 8/b;
+
+  for(size_t octet=0; octet<size; octet++) {
+    for(int i=0; i<nb_pix; i++) {
+      byte_get_bits(*ptr, i*b, b, &byteCache);
+      byte_set_lsb(&(img->pix[*p_row][*p_col]), b, byteCache);
+
+      if(*p_col>=img->width && *p_row>=img->height) 
+      {
+        fprintf(stderr, "ERROR stego_encode_block : pas assez des pixels restants.\n");
+        return -1;
+      }
+      if(*p_col<img->width-1) 
+      {
+        (*p_col)++;
+      }
+      else 
+      {
+        (*p_row)++;
+        *p_col = 0;
+      }
+    }
+    ptr++;
+  }
+  return 0;
 }
 
 int stego_encode( image_t img, char *filename, int b ) {
   // TODO
-  return -1;
+  stego_header_t stegoHeader;
+  stegoHeader.canary = CANARY;
+  stegoHeader.name_len = strlen(filename);
+  
+  size_t *pcontent_len = malloc(sizeof(stegoHeader.content_len));
+  contents_read(filename, pcontent_len);
+  stegoHeader.content_len = *pcontent_len;
+
+  byte_t *contents = calloc(stegoHeader.content_len, sizeof(stegoHeader.content_len));
+  contents = contents_read(filename, pcontent_len);
+
+  int row = 0, col = 0;
+
+  if(stego_encode_block((byte_t *)&stegoHeader, sizeof(stegoHeader), img, &row, &col, b)) {
+    fprintf(stderr, "ERROR stego_encode : Encodage de Header échoue.\n");
+    return -1;
+  }
+  if(stego_encode_block((byte_t *)filename, stegoHeader.name_len, img, &row, &col, b)) {
+    fprintf(stderr, "ERROR stego_encode : Encodage de nom du fichier %s échoue.\n", filename);
+    return -1;
+  }
+  if(stego_encode_block(contents, stegoHeader.content_len, img, &row, &col, b)) {
+    fprintf(stderr, "ERROR stego_encode : Encodage de contenu du fichier %s échoue.\n", filename);
+    return -1;
+  }
+
+  free(pcontent_len);
+  free(contents);
+  return 0;
 }
 
