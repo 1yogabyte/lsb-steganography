@@ -5,6 +5,7 @@ a.out
 *.utf8
 *.zip
 *.wav
+*.pdf
 # Avoid committing large random PGM datasets by default.
 *.pgm 
 !image/*.pgm
