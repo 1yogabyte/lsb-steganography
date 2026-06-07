@@ -7,19 +7,21 @@
 #include <steg1ano/options.h>
 
 char *option_string( char letter, int argc, char *argv[] ) {
-  for(int i=1; i<argc; i++) 
-  {
-    if(argv[i][1]==letter) 
-    {
-      if(argv[i][3]!='\0')
-      {
-        return &argv[i][3];
-      } 
-      else{
-        return &argv[i][2];
-      } 
+  for(int i=1; i<argc; i++) {
+    char *arg = argv[i];
+
+    if (NULL == arg || '-' != arg[0] || '\0' == arg[1]) {
+      continue;
+    }
+
+    if(arg[1] == letter) {
+      if (arg[2] == '=') {
+        return &arg[3];
+      }
+      return &arg[2];
     }
   }
+
   return NULL;
 }
 
@@ -44,7 +46,7 @@ int option_int( char sopt, int argc, char *argv[], int *p_val ) {
 
   if ( ( errno == ERANGE && ( val == LONG_MAX || val == LONG_MIN ) ) || ( errno != 0 && val == 0 ) ||
        endptr == opt || *endptr ) {
-    fprintf( stderr, "ERROR option_int : En lisant un entier: Caractères inattendus: '%s'.\n", opt );
+    fprintf( stderr, "ERROR option_int: unexpected characters while parsing integer: '%s'.\n", opt );
     return -1;
   }
 

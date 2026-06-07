@@ -8,12 +8,12 @@ int byte_set_lsb( byte_t *p_byte, unsigned int b, byte_t val ) {
   byte_t mask;
 
   if(NULL == p_byte) {
-    fprintf( stderr, "ERROR - byte_set_lsb : p_byte est null\n" );
+    fprintf( stderr, "ERROR - byte_set_lsb: p_byte is NULL\n" );
     return -1;
   }
 
   if( b > 8 ) {
-    fprintf( stderr, "ERROR - byte_get_lsb : b est supérieur à 8\n" );
+    fprintf( stderr, "ERROR - byte_set_lsb: b is greater than 8\n" );
     return -1;
   }
 
@@ -24,17 +24,15 @@ int byte_set_lsb( byte_t *p_byte, unsigned int b, byte_t val ) {
 }
 
 int byte_set_bits( byte_t * p_byte, unsigned int firstbit, unsigned int b, byte_t val ) {
-  // TODO
-
   byte_t mask;
 
   if( NULL == p_byte) {
-    fprintf( stderr, "ERROR - byte_set_bits : p_byte est null\n" );
+    fprintf( stderr, "ERROR - byte_set_bits: p_byte is NULL\n" );
     return -1;
   }
 
   if( firstbit + b > 8 ) {
-    fprintf( stderr, "ERROR - byte_set_bits : bits sélectionnés invalides %d \n", firstbit + b );
+    fprintf( stderr, "ERROR - byte_set_bits: invalid selected bits %d\n", firstbit + b );
     return -1;
   }
 

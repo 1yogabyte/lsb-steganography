@@ -4,7 +4,12 @@ PROGRAM=steg1ano
 #CFLAGS=-fno-omit-frame-pointer -fno-common -fsanitize=undefined,leak,address -fsanitize-recover=all
 #LDLIBS=-lasan -lubsan
 
-CC=clang
+CC ?= cc
+
+ifeq ($(OS),Windows_NT)
+RM=cmd /C del /Q /F
+endif
+
 ASAN_STOP_ON_ERROR=halt_on_error=1:abort_on_error=1:print_legend=0
 ASAN_CONT_ON_ERROR=halt_on_error=0:abort_on_error=0:print_legend=0
 ASAN_RUNTIME=$(ASAN_CONT_ON_ERROR):detect_leaks=1:leak_check_at_exit=1:symbolize=1:exitcode=1
@@ -88,37 +93,35 @@ help :
 	@echo ''
 	@echo " \e[7m\e[33m Environment and setup \e[m         \e[21mWill break your existing GDB setup\e[m"
 	@echo ''
-	@echo '  make my-env-stylish         Call once in your life at school'
+	@echo '  make my-env-stylish         Call once in your setup'
 	@echo '  make my-box-stylish         Call once in your life on your PC'
 	@echo ''
 
-tests@check : $(TESTS)
-	@for test in $^; do printf "\e[7m\e[36m** RUNNING $$test **\e[m\n"; make -s $$test@check args='$(args)'; if [ $$? -eq 0 ] ; then printf "\n\e[7m\e[32mSUCCESS\e[m\n" ; else printf "\n\e[6m\e[7m\e[31mFAILED\e[m\n" ; if [ -z $(all) ] ; then break ; fi ; fi ; done
+tests@check : $(addsuffix @check,$(TESTS))
+	@:
 
-tests@debug : $(TESTS)
-	@for test in $^; do printf "\e[7m\e[33m** DEBUGGING $$test **\e[m\n"; make -s $$test@debug args='$(args)'; if [ $$? -eq 0 ] ; then printf "\e[7m\e[32mSUCCESS\e[m\n" ; else printf "\e[6m\e[7m\e[31mFAILED\e[m\n" ; if [ -z $(all) ] ; then break ; fi ; fi ; done
+tests@debug : $(addsuffix @debug,$(TESTS))
+	@:
 
-tests@check-recursive : $(TESTS_REC)
-	@for test in $^; do printf "\e[7m\e[33m** RUNNING $$test **\e[m\n"; make -s $$test@check args='$(args)'; if [ $$? -eq 0 ] ; then printf "\e[7m\e[32mSUCCESS\e[m\n" ; else printf "\e[6m\e[7m\e[31mFAILED\e[m\n" ; if [ -z $(all) ] ; then break ; fi ; fi ; done
+tests@check-recursive : $(addsuffix @check,$(TESTS_REC))
+	@:
 
-tests@debug-recursive : $(TESTS_REC)
-	@for test in $^; do printf "\e[7m\e[33m** DEBUGGING $$test **\e[m\n"; make -s $$test@debug args='$(args)'; if [ $$? -eq 0 ] ; then printf "\e[7m\e[32mSUCCESS\e[m\n" ; else printf "\e[6m\e[7m\e[31mFAILED\e[m\n" ; if [ -z $(all) ] ; then break ; fi ; fi ; done
+tests@debug-recursive : $(addsuffix @debug,$(TESTS_REC))
+	@:
 
 %@check : %
-	@ASAN_OPTIONS=$(ASAN_RUNTIME) UBSAN_OPTIONS=$(ASAN_CONT_ON_ERROR) ./$< $(args)
+	@./$< $(args)
 
 %@debug : %
 	@gdb -q --return-child-result -nh -x ~/.gdbinit -x test/env.gdb --args $< $(args) '-g' '-v'
 
 clean :
-	$(RM) project/$(PROGRAM) $(TESTS_REC)
-	find . -name "*.o" -delete
+	-$(RM) project/$(PROGRAM) project/$(PROGRAM).exe $(TESTS_REC) $(addsuffix .exe,$(TESTS_REC))
+	-$(RM) $(OBJ) project/$(PROGRAM).o $(TESTS_REC_SRC:.c=.o)
 
 deep-clean : clean
-	$(RM) .projectile GTAGS GRTAGS GPATH
-	find . -name "*~" -delete
-	find . -name "._*" -delete
-	$(RM) .gdb_history
+	-$(RM) .projectile GTAGS GRTAGS GPATH
+	-$(RM) .gdb_history
 
 asan-install :
 	@if [ -z "${ASAN_OPTIONS}" ] ; then echo "export ASAN_OPTIONS=$(ASAN_RUNTIME)" >> ~/.bash_aliases ; echo "export UBSAN_OPTIONS=$(ASAN_CONT_ON_ERROR)" >> ~/.bash_aliases ; echo "\n\e[7m\e[32mASan runtime environment updated.\e[m\n\n Now either type 'source ~/.bashrc' and press Enter, or logout and get a new terminal.\n" ; fi ;

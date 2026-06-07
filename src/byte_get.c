@@ -9,12 +9,12 @@ int byte_get_lsb( byte_t byte, unsigned int b, byte_t *p_lsb ) {
   byte_t mask;
 
   if(NULL == p_lsb) {
-    fprintf( stderr, "ERROR - byte_get_lsb : p_lsb est null\n" );
+    fprintf( stderr, "ERROR - byte_get_lsb: p_lsb is NULL\n" );
     return -1;
   }
 
   if( b > 8 ) {
-    fprintf( stderr, "ERROR - byte_get_lsb : b est supérieur à 8\n" );
+    fprintf( stderr, "ERROR - byte_get_lsb: b is greater than 8\n" );
     return -1;
   }
 
@@ -29,12 +29,12 @@ int byte_get_bits( byte_t byte, unsigned int firstbit, unsigned int b, byte_t *p
   byte_t mask;
 
   if( NULL == p_res ) {
-    fprintf( stderr, "ERROR - byte_get_bits : p_res est null\n" );
+    fprintf( stderr, "ERROR - byte_get_bits: p_res is NULL\n" );
     return -1;
   }
 
   if( firstbit + b > 8 ) {
-    fprintf( stderr, "ERROR - byte_get_bits : bits sélectionnés invalides %d \n", firstbit + b );
+    fprintf( stderr, "ERROR - byte_get_bits: invalid selected bits %d\n", firstbit + b );
     return -1;
   }
 

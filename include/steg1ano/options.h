@@ -2,36 +2,36 @@
 #define _options_h_
 
 /**
- * Cherche l'option -letter=val dans la ligne de commande,
- * c'est à dire dans le tableau de chaine de caractères argv, de taille argc.
+ * Looks for option -letter=val in command-line arguments,
+ * i.e. inside argv (size argc).
  *
- * @PARAM : letter : le code (lettre) de l'option recherchée
+ * @PARAM letter: option code (single character) to search for.
  *
- * @RETURN : NULL si l'option ne figure dans aucun des argv[i], 1 <= i < argc,
- * ou l'adresse du caractère suivant letter, ou encore du suivant si c'est un '='.
+ * @RETURN: NULL if option is absent from all argv[i], 1 <= i < argc,
+ * or the address of the character after letter,
+ * or the next one if it is '='.
  */
 char *option_string( char letter, int argc, char *argv[] );
 
 /**
- * Cherche l'option de nom letter, supposée entière, dans le tableau argv
- * et si trouvée stocke *p_val la valeur entière de cette option
- * Exemple
- *    Si on cherche l'option 'b'  (letter vaut 'b')
- *    et que l'utilisateur a tappé -b=5 , alors stocke 5 dans *p_val
+ * Looks for integer option named letter in argv,
+ * and if found stores its integer value in *p_val.
+ * Example:
+ *    if searching for option 'b' and user passed -b=5,
+ *    then stores 5 in *p_val.
  *
- * @RETURN : 0 si l'option letter a été trouvée et correspond bien
- *           à une valeur entière.
- * Erreurs :
- *    - si p_val vaut NULL
- *    - si l'option cherchée n'est pas trouvée
- *    - si l'option n'a pas de valeur entière (eg -b=   ou -b=toto   ou  -b)
+ * @RETURN: 0 if option letter is found and has a valid integer value.
+ * Errors:
+ *    - p_val is NULL.
+ *    - searched option is not found.
+ *    - option has no valid integer value (e.g. -b=, -b=toto, or -b).
  */
 int   option_int( char letter, int argc, char *argv[], int *p_val );
 
 /**
- * Cherche l'option de nom letter dans le tableau argv
+ * Looks for option named letter in argv.
  *
- * @RETURN : 0 (false) si l'option letter n'a PAS été trouvée, 1 si trouvée
+ * @RETURN: 0 (false) if option letter is not found, 1 if found.
  */
 int   option_flag( char letter, int argc, char *argv[] );
 

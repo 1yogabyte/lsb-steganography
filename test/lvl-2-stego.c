@@ -1,4 +1,4 @@
-#include <stdlib.h>
+﻿#include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 #include <assert.h>
@@ -8,28 +8,28 @@
 #include <steg1ano/pgm.h>
 #include <steg1ano/byte.h>
 
-#define MESSAGE "Il fait beau et chaud"
-// Rq : le premier octet, caractère 'I', a pour valeur ASCII 0x49
+#define MESSAGE "The weather is warm and sunny"
+// Note: first byte, character 'I', has ASCII value 0x49
 
 void test_stego_encode_block( image_t img, int b ) {
   int       row = 0;
   int       col = 0;
 
-  fprintf( stderr, "\e[36m** Test de la fonction %s avec b=%d\e[m\n", __func__+5, b );
+  fprintf( stderr, "\e[36m** Testing function %s with b=%d\e[m\n", __func__+5, b );
 
-  fprintf( stderr, " \e[32m<= Test : On peut cacher un bloc d'octets dans une image: \e[m\n" );
-  printf("Message encodé : %s\n", MESSAGE);
+  fprintf( stderr, " \e[32m<= Check: Can hide a block of bytes in an image: \e[m\n" );
+  printf("Encoded message : %s\n", MESSAGE);
   assert( 0 == stego_encode_block( (byte_t *)MESSAGE, strlen( MESSAGE ), img, &row, &col, b ) );
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
   
-  fprintf( stderr, " \e[32m<= Test : Le premier pixel qui a été modifié a les bons LSB : \n" );
-  // les b bits de poids faible du premier pixel sont-ils corrects ?
-  // Ils doivent égaux aux b bits de poids faible du caractère 'I'
+  fprintf( stderr, " \e[32m<= Check: The first modified pixel has expected LSBs : \n" );
+  // are the b least significant bits of the first pixel correct?
+  // they must match the b least significant bits of character 'I'
   byte_t lsb_first_pixel, lsb_first_letter;
   byte_get_lsb( img->pix[0][0], b, &lsb_first_pixel );
   byte_get_lsb( MESSAGE[0], b, &lsb_first_letter );
   assert( lsb_first_pixel == lsb_first_letter );
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 }
 
 void test_stego_decode_block( image_t img, int b ) {
@@ -37,18 +37,18 @@ void test_stego_decode_block( image_t img, int b ) {
   int       row = 0;
   int       col = 0;
 
-  fprintf( stderr, "\e[36m** Test de la fonction %s avec b=%d\e[m\n", __func__+5, b );
+  fprintf( stderr, "\e[36m** Testing function %s with b=%d\e[m\n", __func__+5, b );
 
   memset( dec, 0, sizeof( dec ) );
 
-  fprintf( stderr, " \e[32m<= Test : On peut extraire un bloc d'octets caché dans une image: \e[m\n" );
+  fprintf( stderr, " \e[32m<= Check: Can extract a hidden block of bytes from an image: \e[m\n" );
   assert( 0 == stego_decode_block( (byte_t *)dec, strlen( MESSAGE ), img, &row, &col, b ) );
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 
-  fprintf( stderr, " \e[32m<= Test : Le bloc a été correctement relu : \e[m\n" );
-  printf("Message extrait : %s\n", dec);
+  fprintf( stderr, " \e[32m<= Check: The block was correctly read back : \e[m\n" );
+  printf("Extracted message : %s\n", dec);
   assert( 0 == strcmp( dec, MESSAGE ) );
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 }
 
 #undef MESSAGE
@@ -57,18 +57,18 @@ void test_stego_decode_block( image_t img, int b ) {
 void test_stego_decode_analyse_canary() {
   image_t img ;
   int ret ;
-  fprintf( stderr, "\e[36m** Test de la fonction %s\e[m\n", __func__+5 );
+  fprintf( stderr, "\e[36m** Testing function %s\e[m\n", __func__+5 );
   
-  // Le canary vaut (cf. stego.c)
+  // Canary value is (see stego.c)
   //    0xefbeadde
-  // c'est à dire les octets dans l'ordre
+  // that is, bytes in order
   //    0xde 0xad 0xbe 0xef 
 
-  fprintf( stderr, " \e[32m<= Test : On peut retrouver le canary caché avec 8 bits par pixels: \e[m\n" );
-  img = image_new( 99, 50, 1) ; // une image en niveau de gris toute noire
+  fprintf( stderr, " \e[32m<= Check: Can find hidden canary with 8 bits per pixel: \e[m\n" );
+  img = image_new( 99, 50, 1) ; // a fully black grayscale image
   assert( NULL != img);
   ret = 0;
-  // cachons "à la main" le canary avec 8 bits par pixels
+  // hide canary manually with 8 bits per pixel
   ret += image_set_pixel(img, 0, 0, 0xde);
   ret += image_set_pixel(img, 0, 1, 0xad);
   ret += image_set_pixel(img, 0, 2, 0xbe);
@@ -76,12 +76,12 @@ void test_stego_decode_analyse_canary() {
   assert( 0 == ret );
   assert( 8 == stego_decode_analyse_canary( img ) );
   image_delete(img);
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 
-  fprintf( stderr, " \e[32m<= Test : On peut retrouver le canary caché avec 4 bits par pixels: \e[m\n" );
-  img = image_new( 99, 50, 1) ; // une image en niveau de gris toute noire
+  fprintf( stderr, " \e[32m<= Check: Can find hidden canary with 4 bits per pixel: \e[m\n" );
+  img = image_new( 99, 50, 1) ; // a fully black grayscale image
   ret = 0;
-  // cachons "à la main" le canary 0xefbeadde avec 4 bits par pixels
+  // hide canary manually 0xefbeadde with 4 bits per pixel
   ret += image_set_pixel(img, 0, 0, 0x0e);
   ret += image_set_pixel(img, 0, 1, 0x0d);
   ret += image_set_pixel(img, 0, 2, 0x0d);
@@ -93,12 +93,12 @@ void test_stego_decode_analyse_canary() {
   assert( 0 == ret );
   assert( 4 == stego_decode_analyse_canary( img ) );
   image_delete(img);
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 
-  fprintf( stderr, " \e[32m<= Test : On peut retrouver le canary caché avec 2 bits par pixels: \e[m\n" );
-  img = image_new( 99, 50, 1) ; // une image en niveau de gris toute noire
+  fprintf( stderr, " \e[32m<= Check: Can find hidden canary with 2 bits per pixel: \e[m\n" );
+  img = image_new( 99, 50, 1) ; // a fully black grayscale image
   ret = 0;
-  // cachons "à la main" le canary 0xefbeadde avec 2 bits par pixels
+  // hide canary manually 0xefbeadde with 2 bits per pixel
   ret += image_set_pixel(img, 0, 0,  0x02);
   ret += image_set_pixel(img, 0, 1,  0x03);
   ret += image_set_pixel(img, 0, 2,  0x01);
@@ -118,13 +118,13 @@ void test_stego_decode_analyse_canary() {
   assert( 0 == ret );
   assert( 2 == stego_decode_analyse_canary( img ) );
   image_delete(img);
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
   
 
-  fprintf( stderr, " \e[32m<= Test : On peut retrouver un canary caché avec 1 bits par pixels: \e[m\n" );
-  img = image_new( 99, 50, 1) ; // une image en niveau de gris toute noire
+  fprintf( stderr, " \e[32m<= Check: Can find hidden canary with 1 bit per pixel: \e[m\n" );
+  img = image_new( 99, 50, 1) ; // a fully black grayscale image
   ret = 0;
-  // cachons "à la main" le canary 0xefbeadde avec 1 bits par pixels
+  // hide canary manually 0xefbeadde with 1 bit per pixel
   ret += image_set_pixel(img, 0, 0,  0x00);
   ret += image_set_pixel(img, 0, 1,  0x01);
   ret += image_set_pixel(img, 0, 2,  0x01);
@@ -160,13 +160,13 @@ void test_stego_decode_analyse_canary() {
   assert( 0 == ret );
   assert( 1 == stego_decode_analyse_canary( img ) );
   image_delete(img);
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 
   
-  fprintf( stderr, " \e[32m<= Test : Si il n'est pas caché, la fonction retourne bien un nombre < 0 : \e[m\n" );
-  img = image_new( 99, 50, 1) ; // une image en niveau de gris toute noire
+  fprintf( stderr, " \e[32m<= Check: If it is not hidden, function correctly returns a value < 0 : \e[m\n" );
+  img = image_new( 99, 50, 1) ; // a fully black grayscale image
   ret = 0;
-  // on met des pixels "aléatoires" sur la première ligne de l'image
+  // set random pixels on the first image row
   srand(time(NULL));
   int col;
   for(col = 0 ; col < 50 ; col ++) {
@@ -175,7 +175,7 @@ void test_stego_decode_analyse_canary() {
   assert( 0 == ret );
   assert( stego_decode_analyse_canary( img ) < 0);
   image_delete(img);
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 }
 
 int main ( ) {
@@ -206,3 +206,6 @@ int main ( ) {
 
   exit( EXIT_SUCCESS );
 }
+
+
+

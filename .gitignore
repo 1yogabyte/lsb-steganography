@@ -5,7 +5,9 @@ a.out
 *.utf8
 *.zip
 *.wav
-# On évite d'envoyer les images sur le serveur Git pour ne pas le charger inutilement
+# Avoid committing large random PGM datasets by default.
 *.pgm 
+!image/*.pgm
+!image/pgm_test_lvl-3/*.pgm
 .DS_Store
 

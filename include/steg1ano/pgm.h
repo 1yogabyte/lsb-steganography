@@ -5,23 +5,23 @@
 
 
 /**
- * Charge une image PGM en mémoire
- * depuis le fichier nommé filename au format PGM
- * @RETURN : l'image (allouée avec image_new()), ou NULL si erreur
- * Erreurs :
- *  - si le fichier filename ne peut être lu
- *  - si le fichier filename ne respecte pas le format PGM en niveau de gris
- *  - si le pointeur img vaut NULL
+ * Loads a PGM image into memory
+ * from file filename (PGM format).
+ * @RETURN: image (allocated with image_new()), or NULL on error.
+ * Errors:
+ *  - filename cannot be read.
+ *  - filename does not match grayscale PGM format.
+ *  - invalid pointer arguments.
  */
 image_t pgm_read( char *filename );
 
 /**
- * FONCTION FOURNIE
- * Ecrit l'image img dans le fichier nommé filename, au format PGM.
- * @RETURN : -1 en cas d'erreur ; le nombre de valeur écrites dans le fichier sinon.
- * Erreurs :
- *  - si le fichier nommé filename ne peut être écrit
- *  - si le pointeur img vaut NULL
+ * PROVIDED FUNCTION
+ * Writes image img to file filename in PGM format.
+ * @RETURN: -1 on error; otherwise the number of written values.
+ * Errors:
+ *  - filename cannot be written.
+ *  - img is NULL.
  */
 int     pgm_write( char *filename, image_t img );
 

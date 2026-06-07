@@ -1,4 +1,4 @@
-#include <stdlib.h>
+﻿#include <stdlib.h>
 #include <stdio.h>
 #include <assert.h>
 
@@ -7,9 +7,9 @@
 void test_byte_set_lsb( void ) {
   byte_t v ;
 
-  fprintf( stderr, "\e[36m** Test de la fonction %s\e[m\n", __func__+5 );
+  fprintf( stderr, "\e[36m** Testing function %s\e[m\n", __func__+5 );
 
-  fprintf( stderr, " \e[32m<= Test : On peut écrire les LSB d'un octet:\e[m\n" );
+  fprintf( stderr, " \e[32m<= Check: Can write byte LSBs:\e[m\n" );
   v = 0xFF ;
   assert( 0 == byte_set_lsb( &v, 8, 0xAA ) );
   assert( 0xAA == v );
@@ -22,11 +22,11 @@ void test_byte_set_lsb( void ) {
   v = 0xAA ;
   assert( 0 == byte_set_lsb( &v, 1, 0xF1 ) );
   assert( 0xAB == v );
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 
-  fprintf( stderr, " \e[32m<= Test : Affecter plus de 8 bits est bien détecté comme une erreur :\e[m\n" );
+  fprintf( stderr, " \e[32m<= Check: Setting more than 8 bits is correctly detected as an error :\e[m\n" );
   assert( 0 != byte_set_lsb(  &v, 9, 0xaa ) );
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 }
 
 
@@ -34,9 +34,9 @@ void test_byte_set_lsb( void ) {
 void test_byte_set_bits( void ) {
   byte_t byte = 0;
 
-  fprintf( stderr, "\e[36m** Test de la fonction %s\e[m\n", __func__+5 );
+  fprintf( stderr, "\e[36m** Testing function %s\e[m\n", __func__+5 );
 
-  fprintf( stderr, " \e[32m<= Test : On peut affecter une serie de bits dans octet :\e[m\n" );
+  fprintf( stderr, " \e[32m<= Check: Can assign a bit series in a byte :\e[m\n" );
   byte = 0x26;
   assert( 0 == byte_set_bits( &byte, 0, 1, 0x01 ) );
   printf("byte %hhx\n", byte);
@@ -82,15 +82,15 @@ void test_byte_set_bits( void ) {
   assert( 0 == byte_set_bits( &byte, 0, 8, 0xAB ) );
   assert( 0XAB == byte );
 
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
   
-  fprintf( stderr, " \e[32m<= Test : Tenter d'écrire plus de bit que 8 est bien considéré comme une erreur :\e[m\n" );
+  fprintf( stderr, " \e[32m<= Check: Trying to write more than 8 bits is correctly treated as an error :\e[m\n" );
   assert( 0 != byte_set_bits( &byte, 2, 7, 0xAB ) );
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 
-  fprintf( stderr, " \e[32m<= Test : Passer NULL en premier paramètre est bien détecté comme une erreur :\e[m\n" );
+  fprintf( stderr, " \e[32m<= Check: Passing NULL as first parameter is correctly detected as an error :\e[m\n" );
   assert( 0 != byte_set_bits( NULL, 0, 2, 0xAB ) );
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 }
 
 
@@ -101,3 +101,6 @@ int main ( ) {
   
   exit( EXIT_SUCCESS );
 }
+
+
+

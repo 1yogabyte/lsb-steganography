@@ -1,4 +1,4 @@
-#define _XOPEN_SOURCE 200809L
+﻿#define _XOPEN_SOURCE 200809L
 #include <unistd.h>
 
 #include <stdlib.h>
@@ -7,38 +7,38 @@
 
 #include <steg1ano/pgm.h>
 
-// Test de la lecture / écriture de fichiers image PGM
-// respectant le format PGM et n'incluant pas de commentaire.
-// Des tests de fichiers PGM invalides ou avec commentaire
-// sont dans lvl-3-pgm_read_detects_invalid_file.c 
-// et lvl-3-pgm_read_with_comments.c
+// Tests for reading/writing PGM image files
+// following PGM format and without comments.
+// Invalid PGM and commented PGM tests
+// are in lvl-3-pgm_read_detects_invalid_file.c
+// and lvl-3-pgm_read_with_comments.c
 
 image_t test_pgm_read( char * filename, int awaitedHeight, int awaitedWidth ) {
   image_t img;
 
-  fprintf( stderr, "\e[36m** Test de la fonction %s sur le fichier image %s\e[m\n", __func__+5, filename );
+  fprintf( stderr, "\e[36m** Testing function %s on image file %s\e[m\n", __func__+5, filename );
 
-  fprintf( stderr, " \e[32m<= Test : On peut lire l'image PGM binaire %s : \e[m\n", filename );
+  fprintf( stderr, " \e[32m<= Check: Can read binary PGM image %s : \e[m\n", filename );
   img = pgm_read( filename );
   assert( NULL != img );
   assert( awaitedHeight == image_get_height( img ) );
   assert( awaitedWidth == image_get_width( img ) );
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 
   return img;
 }
 
-// vérifie que le pixel i, j vaut bien la valeur attendue awaitedPixelValue
+// checks that pixel (i, j) has expected value awaitedPixelValue
 void assert_image_get_pixel( image_t img, int i, int j, int awaitedPixelValue ) {
   pixel_t pix;
   int ret;
 
-  fprintf( stderr, " \e[32m<= Test : Le pixel %d %d a la valeur attendue : \e[m\n", i, j);
+  fprintf( stderr, " \e[32m<= Check: Pixel %d %d has expected value : \e[m\n", i, j);
   ret = image_get_pixel(img, i, j, &pix);
 
   assert( 0 ==  ret);
   assert( awaitedPixelValue ==  pix);
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 }
 
 void test_image_print( image_t img ) {
@@ -52,12 +52,12 @@ void test_pgm_write( image_t img ) {
   pixel_t pix1, pix2;
   int ret;
 
-  fprintf( stderr, "\e[36m** Test de la fonction %s\e[m\n", __func__+5 );
+  fprintf( stderr, "\e[36m** Testing function %s\e[m\n", __func__+5 );
 
-  fprintf( stderr, " \e[32m<= Test : On peut écrire une image PGM binaire: \e[m\n" );
+  fprintf( stderr, " \e[32m<= Check: Can write a binary PGM image: \e[m\n" );
   assert( -1 != pgm_write( "image/test.pgm", img ) );
 
-  // on relit l'image qu'on vient de sauver
+  // reload the image that was just saved
   img_saved = pgm_read( "image/test.pgm" );
 
   assert( img );
@@ -67,45 +67,48 @@ void test_pgm_write( image_t img ) {
   assert( 0 ==  ret);
   ret = image_get_pixel(img_saved, image_get_height(img_saved)/2, image_get_width(img_saved)/3, &pix2);
   assert( pix1 ==  pix2);
-  fprintf( stderr, " \e[32m=> Test passé avec succès\e[m\n" );
+  fprintf( stderr, " \e[32m=> Check passed successfully\e[m\n" );
 
   image_delete( img_saved );
 
-  unlink( "image/test.pgm" ); // destruction du fichier image/test.pgm
+  unlink( "image/test.pgm" ); // delete file image/test.pgm
 }
 
 int main ( ) {
   image_t img = NULL;
 
   img =  test_pgm_read( "image/basic.pgm", 10, 20 );
-  // on verifie que quelques-uns des pixels a la valeur attendue
+  // check that a few pixels have expected values
   assert_image_get_pixel( img, 0, 0, 0 );
   assert_image_get_pixel( img, 0, 19, 122 );
   assert_image_get_pixel( img, 9, 0, 65 );
   assert_image_get_pixel( img, 9, 19, 255 );
   test_image_print( img );
-  // on vérifie qu'on peut réécrire l'image
+  // verify image can be written again
   test_pgm_write( img );
   image_delete( img );
 
-  // une image avec width==height
+  // image with width==height
   img =  test_pgm_read( "image/lena.pgm", 512, 512);
-  // on verifie que quelques-uns des pixels a la valeur attendue
+  // check that a few pixels have expected values
   assert_image_get_pixel( img, 0, 0, 162);
   assert_image_get_pixel( img, 42, 51, 162);
   assert_image_get_pixel( img, 55, 112, 120);
-  // on vérifie qu'on peut réécrire l'image
+  // verify image can be written again
   test_pgm_write( img );
   image_delete( img );
 
-  // une plus grande image rectangle
+  // larger rectangular image
   img =  test_pgm_read( "image/dauphin.pgm", 422, 600 );
-  // on verifie que quelques-uns des pixels a la valeur attendue
+  // check that a few pixels have expected values
   assert_image_get_pixel( img, 12, 598, 137 );
   assert_image_get_pixel( img, 421, 599, 34 );
-  // on vérifie qu'on peut réécrire l'image
+  // verify image can be written again
   test_pgm_write( img );
   image_delete( img );
 
   exit( EXIT_SUCCESS );
 }
+
+
+

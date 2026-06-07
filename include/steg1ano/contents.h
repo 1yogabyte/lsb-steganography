@@ -6,39 +6,39 @@
 #include <steg1ano/byte.h>
 
 /*
- * Charge en mémoire le contenu du fichier nommé  filename
- * dans un tableau d'octets alloué dynamiquement,
- * et stocke la taille du fichier (i.e. taille du tableau d'octet) dans *p_size.
+ * Loads into memory the contents of file filename
+ * into a dynamically allocated byte array,
+ * and stores the file size (i.e. byte array size) in *p_size.
  *
- * Le fichier sera considéré comme un fichier binaire 
- * (pour lire les octets à l'identique), même si il contient
- * du code ASCII.
+ * The file is treated as binary
+ * (bytes are read exactly as-is), even if it contains
+ * ASCII text.
  *
- * Le tableau d'octets dont l'adresse est retournée sera alloué dynamiquement.
- * Il devra donc être ultérieurement être libéré avec free(3).
+ * The returned byte array is dynamically allocated.
+ * It must later be freed with free(3).
  *
- * @RETURN : l'adresse du tableau d'octet lu dans le fichier, 
- *            ou NULL en cas d'erreur.
- * Erreurs :
- *    - si le fichier filename est illisible.
- *    - si p_size vaut NULL
+ * @RETURN: address of the byte array read from the file,
+ *          or NULL on error.
+ * Errors:
+ *    - filename cannot be read.
+ *    - p_size is NULL.
  */
 byte_t *contents_read( char *filename, size_t * p_size );
 
 
 /*
- * Ecrit le tableau d'octets contents de taille size
- * dans un fichier nommé filename.
+ * Writes the byte array contents of length size
+ * into file filename.
  *
- * Le fichier sera considéré comme un fichier binaire 
- * (pour lire les octets à l'identique), même si il contient
- * du code ASCII.
+ * The file is treated as binary
+ * (bytes are written exactly as-is), even if it contains
+ * ASCII text.
  *
- * @RETURN : 0 si OK.
+ * @RETURN: 0 on success.
  *
- * Erreurs :
- *    - si le fichier filename ne peut être ouvert en écriture, 
- *      ou en cas d'erreur d'écriture.
+ * Errors:
+ *    - filename cannot be opened for writing,
+ *      or a write error occurs.
  */
 int     contents_write( char *filename, byte_t *contents, size_t size );
 
